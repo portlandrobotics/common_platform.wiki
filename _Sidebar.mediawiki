@@ -1,1 +1,1 @@
-[[Firmware|FirmwarePage]]
+[[FirmwarePage|Firmware]]
