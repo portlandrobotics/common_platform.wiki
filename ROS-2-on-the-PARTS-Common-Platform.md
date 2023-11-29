@@ -9,11 +9,17 @@ To install ROS 2 on the Pi, you will first need to install a 64 bit version of L
 Once you are able to ssh into your Pi, you should add your ssh key to the Pi for convenience.  Then do the following steps to install ROS 2:
 
 - Install Docker (https://phoenixnap.com/kb/docker-on-raspberry-pi)
-- Use this template (https://github.com/sdixon99/ros2_container) to create a new repository of your own (called, for example, ros_ws) and then clone that repository on both your workstation and the Pi.
+- Use this template (https://github.com/sdixon99/ros2_container) to create a new repository of your own (called, for example, ros_ws) and then clone that repository on the Pi.
 - If necessary, install Visual Studio Code on your workstation.  Note that this is not strictly necessary but will make later installation and development much more convenient.
-- In VS Code settings, change the docker.host setting to be "ssh://pi@pihostname"  where you substitute either the hostname or IP address of your Pi for "pihostname".  This tells VS Code that Docker will be running on your Pi instead of on your workstation.
-- In VS Code, open the local clone of ros_ws that you just created and answer yes when it asks to reopen in a container.  This will take a little while the first time because VS Code will be downloading ROS 2 (Foxy) and creating a Docker container on your Pi to run it in.
-- Once this finishes, you will see the contents of the ros_ws directory in VS Code.  Note that this is the directory on your Pi and not the one local to your workstation.  Also, this directory is open within the context of the Docker container and thus has access to ROS 2 running in the container.
+-Use this repo to set up VSCode/Docker/ROS2: https://github.com/sdixon99/ros2_container
+
+- open remote repo directory in VSCode (via ssh remote).  Answer yes to "reopen in container" question
+
+The container will be built on RPi if necessary and the ros2_ws will be opened
+
+It is also possible to use the included Dockerfile to build the container manually on the RPI.  To run the container manually use a command like
+``docker run --rm -it --user ros -v `pwd`:/home/ros/ws <container id> bash``
+which will do basically what the VSCode "new terminal" command does while using the Remote Container extension.
 - Open a new terminal in VS Code and it will open a shell within the Docker container so you can start using ROS 2 from the command line.
 - Try, for example, ``source /opt/ros/foxy/setup.bash`` to setup the ros environment and then, for example ``ros2 topic list``
 
